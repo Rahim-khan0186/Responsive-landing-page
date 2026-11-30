@@ -1,16 +1,19 @@
-import { useState } from 'react'
-
-import './App.css'
+import { Routes, Route } from 'react-router-dom'
+import Navbar from './Components/Navbar'
+import Home from './Routes/Home'
+import About from './Routes/About'
+import Contact from './Routes/Contact'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <div className='min-h-screen bg-yellow-300 flex flex-col'>
-      <Navbar/>
-
+    <div className='min-h-screen bg-amber-400 font-semibold'>
+      <Navbar />
+      <Routes>
+        <Route path='/' element={<Home />} />
+        <Route path='/About' element={<About />} />
+        <Route path='/Contact' element={<Contact />} />
+      </Routes>
     </div>
-   
   )
 }
 
